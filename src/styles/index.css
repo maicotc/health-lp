@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Brand palette — calm medical blues with a fresh mint accent */
+  --color-brand-50: #ecf7fb;
+  --color-brand-100: #d3ecf3;
+  --color-brand-200: #a7d8e7;
+  --color-brand-300: #74bed5;
+  --color-brand-400: #43a1c0;
+  --color-brand-500: #2487a9;
+  --color-brand-600: #0b6b8a;
+  --color-brand-700: #0a566f;
+  --color-brand-800: #0b4658;
+  --color-brand-900: #0c3a48;
+
+  --color-mint-50: #ecfbf5;
+  --color-mint-100: #d2f5e6;
+  --color-mint-200: #a7eccd;
+  --color-mint-300: #6fdcae;
+  --color-mint-400: #36c48c;
+  --color-mint-500: #1ba972;
+
+  --color-ink-900: #0d1b22;
+  --color-ink-700: #324a55;
+  --color-ink-500: #5b7682;
+  --color-ink-300: #94aab4;
+  --color-ink-100: #e6edf1;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-soft: 0 8px 24px -12px rgb(11 107 138 / 0.18);
+  --shadow-lift: 0 18px 40px -20px rgb(11 107 138 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle radial brand wash behind the page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(60% 40% at 80% -10%, rgb(167 220 235 / 0.35), transparent 70%),
+      radial-gradient(50% 35% at -10% 10%, rgb(210 245 230 / 0.45), transparent 70%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
